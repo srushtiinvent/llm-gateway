@@ -245,9 +245,11 @@ commented list.
 ## Honest limitations (good to know, good to say in interviews)
 
 - **Free-tier numbers and model names are starting points.** They change; check the providers' docs.
-- **Tested with fake providers and a protocol-faithful stand-in server, not live Gemini/Groq.** Your
-  first real call is the first live test of those adapters. Gemini and Groq are reached through their
-  OpenAI-compatible endpoints.
+- **Live providers are in use, but the reliability numbers come from mocks.** Gemini, Groq and
+  OpenRouter (through their OpenAI-compatible endpoints) serve real traffic from my
+  [Text-to-SQL demo](https://text-to-sql-4bpy.onrender.com) through this gateway. The failover,
+  overhead and cache numbers above were measured against mock providers, so they measure the
+  gateway itself. I have not run a failover test against live providers.
 - **The cache is exact-match and in memory** (lost on restart). A semantic cache (matching questions with the same
   meaning) is planned next.
 - **One server instance.** Rate limits, quotas, the queue and the cache are in-process. Running several
